@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Olive Zhong | Resume Website</title>
+    <meta name="description" content="Olive Zhong bilingual resume website." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: "#171717",
+              paper: "#F7F3EA",
+              mist: "#E8E8E2",
+              olive: "#6F7C4D",
+              moss: "#46542F",
+              ash: "#72746E",
+            },
+            boxShadow: { soft: "0 24px 80px rgba(23, 23, 23, 0.10)" },
+          },
+        },
+      };
+    </script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <style>
+      html { scroll-behavior: smooth; }
+      body { margin: 0; min-width: 320px; background: #f7f3ea; color: #171717; }
+      .card-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+      .card-hover:hover { transform: translateY(-4px); box-shadow: 0 24px 80px rgba(23,23,23,.10); border-color: rgba(111,124,77,.45); }
+      @keyframes floatIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+      .float-in { animation: floatIn .7s ease both; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script>
+      const { useMemo, useState } = React;
+
+      const content = {
+        en: {
+          nav: ["About", "Education", "Experience", "Research", "Skills", "Contact"],
+          heroTitle: "Hi, I’m Olive.",
+          heroBody: "Marketing Communication Research graduate with experience in brand strategy, product operation, overseas social media, KOL/KOC operation, and consumer research.",
+          viewExperience: "View Experience",
+          contactMe: "Contact Me",
+          language: "中文",
+          aboutTitle: "About Me",
+          aboutBody: "I connect bilingual communication, brand storytelling, product operation, overseas social content planning, data analysis, and consumer research to help campaigns move from insight to action.",
+          aboutPoints: ["Bilingual communication across Chinese and English contexts", "Brand communication and campaign planning", "Product operation and user conversion thinking", "Overseas social media content planning", "Data analysis and consumer research"],
+          educationTitle: "Education",
+          experienceTitle: "Experience",
+          researchTitle: "Research Project",
+          skillsTitle: "Skills",
+          contactTitle: "Let’s connect.",
+          contactBody: "Open to opportunities in brand strategy, product operation, overseas social media, and marketing research.",
+          linkedin: "LinkedIn: placeholder",
+          highlights: [{ value: "2.5M+", label: "users reached" }, { value: "10%", label: "CTR" }, { value: "6%", label: "sharing rate" }, { value: "700K", label: "campaign visits" }, { value: "70%+", label: "traffic from homepage pop-ups" }],
+          education: [
+            { school: "Boston University", degree: "M.S. in Marketing Communication Research", time: "2024.09-2026.05" },
+            { school: "American University", degree: "B.A. in Communication Studies", time: "2020.08-2024.05" },
+          ],
+          experiences: [
+            { company: "BlueFocus", role: "Commercial Creative Intern", time: "2023.07-2023.08", bullets: ["Supported consumer profiling and communication angle analysis for Audi Urban Sphere concept car media event.", "Assisted in event planning, content logic, and communication rhythm.", "Participated in content ideation for Master Kong animated mini-theater and back-to-school campaign."] },
+            { company: "NetEase Yanxuan", role: "Product Operation Intern", time: "2025.03-2025.04", metrics: ["2.5M+ users", "10% CTR", "6% sharing rate", "700K visits", "70%+ traffic"], bullets: ["Assisted in designing the “Buy 1 Get 10” joint membership campaign based on the user conversion journey.", "Helped reach 2.5M+ users during the campaign.", "Designed member referral incentives, achieving 10% click-through rate and 6% sharing rate.", "Managed platform content placements, banners, and pop-ups.", "Campaign generated 700K visits, with homepage pop-ups contributing 70%+ of effective traffic."] },
+            { company: "Multioo", role: "Overseas Social Media & KOL/KOC Operation", time: "2025.06-2025.12", bullets: ["Independently planned and executed TikTok and Instagram short-video content for an independent eyewear brand.", "Developed content directions around product scenarios and selling points.", "Reviewed performance based on engagement rate and views.", "Built reusable content topic templates.", "Supported overseas KOC selection and collaboration."] },
+          ],
+          research: { title: "Online Reviews and Consumer Purchase Intention", subtitle: "Consumer research project", bullets: ["Conducted literature review, questionnaire design, and data analysis.", "Research paper was published in Advances in Social Science, Education and Humanities Research.", "Accepted by the 2022 International Conference on Education, Management and Social Sciences."] },
+          skills: [
+            { title: "Languages", items: ["Chinese native", "English fluent", "TOEFL 100"] },
+            { title: "Data", items: ["SPSS", "Excel"] },
+            { title: "Design", items: ["Photoshop", "Illustrator", "InDesign"] },
+            { title: "Office", items: ["PowerPoint", "Word"] },
+            { title: "AI Tools", items: ["Midjourney", "AI content generation", "AI-assisted visual design"] },
+          ],
+        },
+        zh: {
+          nav: ["关于我", "教育", "经历", "研究", "技能", "联系"],
+          heroTitle: "你好，我是仲婧榕 / Olive。",
+          heroBody: "我是一名营销传播研究方向的硕士，拥有品牌传播、产品运营、海外社媒、KOL/KOC运营和消费者研究经验。",
+          viewExperience: "查看经历",
+          contactMe: "联系我",
+          language: "English",
+          aboutTitle: "关于我",
+          aboutBody: "我擅长把中英文沟通能力、品牌传播、产品运营、海外社媒内容策划、数据分析和消费者研究结合起来，让传播策略更清晰地转化为用户行动。",
+          aboutPoints: ["中英文沟通能力", "品牌传播与活动策划", "产品运营与用户转化", "海外社媒内容策划", "数据分析与消费者研究"],
+          educationTitle: "教育背景",
+          experienceTitle: "实习与项目经历",
+          researchTitle: "研究项目",
+          skillsTitle: "技能",
+          contactTitle: "期待与你交流。",
+          contactBody: "关注品牌策略、产品运营、海外社媒和市场研究方向的机会。",
+          linkedin: "LinkedIn: placeholder",
+          highlights: [{ value: "250万+", label: "触达用户" }, { value: "10%", label: "点击率" }, { value: "6%", label: "分享率" }, { value: "70万", label: "活动访问量" }, { value: "70%+", label: "首页弹窗贡献流量" }],
+          education: [
+            { school: "波士顿大学 Boston University", degree: "传播营销研究硕士 · M.S. in Marketing Communication Research", time: "2024.09-2026.05" },
+            { school: "美利坚大学 American University", degree: "传播学学士 · B.A. in Communication Studies", time: "2020.08-2024.05" },
+          ],
+          experiences: [
+            { company: "BlueFocus / 蓝色光标", role: "商业创意组实习生", time: "2023.07-2023.08", bullets: ["基于目标人群完成消费者画像与传播切入点分析，支持奥迪 Urban Sphere 概念车型媒体传播策略制定。", "协助媒体品鉴会活动方案设计，参与内容逻辑与传播节奏规划。", "参与康师傅动漫小剧场及开学季宣传活动内容策划。"] },
+            { company: "NetEase Yanxuan / 网易严选", role: "产品运营实习生", time: "2025.03-2025.04", metrics: ["250万+ 用户", "10% 点击率", "6% 分享率", "70万访问量", "70%+ 流量"], bullets: ["基于用户开通链路，协助设计“买 1 得 10”联合会员活动策略。", "活动期间触达 250 万+用户。", "结合会员与非会员行为动机设计老带新激励，活动点击率达 10%，分享率达 6%。", "负责站内内容位、banner、弹窗等资源位规划与复盘。", "活动期间实现 70 万访问量，其中首页弹窗贡献 70%+有效流量。"] },
+            { company: "Multioo", role: "海外社媒与 KOL/KOC 运营", time: "2025.06-2025.12", bullets: ["独立负责 TikTok、Instagram 海外社媒短视频内容策划与执行。", "围绕产品使用场景与核心卖点制定内容方向。", "基于互动率、播放量等指标进行内容复盘。", "总结高表现内容特征，沉淀可复用选题模板。", "参与海外 KOC 筛选与合作推进。"] },
+          ],
+          research: { title: "网络评论对消费者购买意愿的影响", subtitle: "消费者研究项目", bullets: ["完成文献综述、问卷设计与数据分析。", "研究论文发表于《社会科学、教育与人文科学研究进展》。", "被 2022 年第六届教育、管理与社会科学国际研讨会收录。"] },
+          skills: [
+            { title: "语言", items: ["中文母语", "英语流利", "TOEFL 100"] },
+            { title: "数据分析", items: ["SPSS", "Excel"] },
+            { title: "设计工具", items: ["Photoshop", "Illustrator", "InDesign"] },
+            { title: "办公软件", items: ["PowerPoint", "Word"] },
+            { title: "AI 工具", items: ["Midjourney", "AI 内容生成", "AI 辅助视觉设计"] },
+          ],
+        },
+      };
+
+      const ids = ["about", "education", "experience", "research", "skills", "contact"];
+
+      function Header({ t, toggle }) {
+        return React.createElement("header", { className: "fixed inset-x-0 top-0 z-50 border-b border-black/10 bg-paper/90 px-5 py-4 backdrop-blur-xl sm:px-8 lg:px-12" },
+          React.createElement("div", { className: "mx-auto flex max-w-6xl items-center justify-between" },
+            React.createElement("a", { href: "#top", className: "flex items-center gap-3 font-semibold" },
+              React.createElement("span", { className: "grid h-9 w-9 place-items-center rounded-full bg-ink text-sm text-paper" }, "O"),
+              "Olive Zhong"
+            ),
+            React.createElement("nav", { className: "hidden items-center gap-7 text-sm font-medium text-ash md:flex" },
+              t.nav.map((n, i) => React.createElement("a", { key: n, href: "#" + ids[i], className: "transition hover:text-moss" }, n))
+            ),
+            React.createElement("button", { onClick: toggle, className: "rounded-full border border-black/10 bg-white/80 px-4 py-2 text-sm font-semibold shadow-sm transition hover:-translate-y-0.5 hover:text-moss" }, "🌐 ", t.language)
+          )
+        );
+      }
+
+      function Section({ id, eyebrow, title, dark, white, children }) {
+        return React.createElement("section", { id, className: `${dark ? "bg-moss text-paper" : white ? "bg-white" : "bg-paper"} px-5 py-20 sm:px-8 lg:px-12 lg:py-28` },
+          React.createElement("div", { className: "mx-auto max-w-6xl" },
+            React.createElement("div", { className: "mb-10 max-w-3xl" },
+              React.createElement("p", { className: `text-xs font-bold uppercase tracking-[0.24em] ${dark ? "text-mist" : "text-olive"}` }, eyebrow),
+              React.createElement("h2", { className: "mt-5 text-4xl font-semibold leading-tight sm:text-6xl" }, title)
+            ),
+            children
+          )
+        );
+      }
+
+      function App() {
+        const [lang, setLang] = useState("en");
+        const t = content[lang];
+        const toggle = () => {
+          const next = lang === "en" ? "zh" : "en";
+          setLang(next);
+          document.documentElement.lang = next === "en" ? "en" : "zh-CN";
+        };
+
+        return React.createElement(React.Fragment, null,
+          React.createElement(Header, { t, toggle }),
+          React.createElement("main", null,
+            React.createElement("section", { id: "top", className: "relative overflow-hidden pt-24" },
+              React.createElement("div", { className: "absolute inset-0" },
+                React.createElement("img", { className: "h-full w-full object-cover opacity-25", src: "assets/hero-portfolio.png", alt: "" }),
+                React.createElement("div", { className: "absolute inset-0 bg-gradient-to-r from-paper via-paper/95 to-paper/70" })
+              ),
+              React.createElement("div", { className: "relative mx-auto grid min-h-[780px] max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:px-12" },
+                React.createElement("div", { className: "float-in" },
+                  React.createElement("p", { className: "mb-5 text-xs font-bold uppercase tracking-[0.24em] text-olive" }, "Marketing Communication · Product Operation"),
+                  React.createElement("h1", { className: "max-w-3xl text-5xl font-semibold leading-[1.02] sm:text-7xl lg:text-8xl" }, t.heroTitle),
+                  React.createElement("p", { className: "mt-7 max-w-2xl text-lg leading-8 text-ash sm:text-xl" }, t.heroBody),
+                  React.createElement("div", { className: "mt-9 flex flex-wrap gap-3" },
+                    React.createElement("a", { className: "inline-flex min-h-12 items-center rounded-full bg-ink px-6 text-sm font-bold text-paper transition hover:bg-moss", href: "#experience" }, t.viewExperience),
+                    React.createElement("a", { className: "inline-flex min-h-12 items-center rounded-full border border-black/15 bg-white/70 px-6 text-sm font-bold transition hover:text-moss", href: "#contact" }, t.contactMe)
+                  )
+                ),
+                React.createElement("div", { className: "grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2" },
+                  t.highlights.map(x => React.createElement("div", { key: x.label, className: "card-hover rounded-3xl border border-white/70 bg-white/75 p-6 shadow-soft backdrop-blur" },
+                    React.createElement("div", { className: "text-3xl font-semibold text-moss" }, x.value),
+                    React.createElement("div", { className: "mt-2 text-sm font-medium text-ash" }, x.label)
+                  ))
+                )
+              )
+            ),
+            React.createElement(Section, { id: "about", eyebrow: "Profile", title: t.aboutTitle },
+              React.createElement("div", { className: "grid gap-8 lg:grid-cols-[0.95fr_1.05fr]" },
+                React.createElement("p", { className: "text-xl leading-9 text-ash" }, t.aboutBody),
+                React.createElement("div", { className: "grid gap-3 sm:grid-cols-2" }, t.aboutPoints.map(p => React.createElement("div", { key: p, className: "card-hover rounded-2xl border border-black/10 bg-white p-5" }, React.createElement("span", { className: "mb-4 block h-2 w-10 rounded-full bg-olive" }), React.createElement("p", { className: "font-semibold leading-7" }, p))))
+              )
+            ),
+            React.createElement(Section, { id: "education", eyebrow: "Education", title: t.educationTitle, white: true },
+              React.createElement("div", { className: "grid gap-4 md:grid-cols-2" }, t.education.map(e => React.createElement("article", { key: e.school, className: "card-hover rounded-3xl border border-black/10 bg-paper p-7" }, React.createElement("p", { className: "text-sm font-bold text-olive" }, e.time), React.createElement("h3", { className: "mt-4 text-2xl font-semibold" }, e.school), React.createElement("p", { className: "mt-3 leading-7 text-ash" }, e.degree))))
+            ),
+            React.createElement(Section, { id: "experience", eyebrow: "Experience", title: t.experienceTitle },
+              React.createElement("div", { className: "space-y-5" }, t.experiences.map(e => React.createElement("article", { key: e.company, className: "card-hover rounded-3xl border border-black/10 bg-white p-6 shadow-sm sm:p-8" },
+                React.createElement("div", { className: "flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between" }, React.createElement("div", null, React.createElement("h3", { className: "text-2xl font-semibold" }, e.company), React.createElement("p", { className: "mt-2 font-semibold text-moss" }, e.role)), React.createElement("p", { className: "rounded-full bg-mist px-4 py-2 text-sm font-bold text-ash" }, e.time)),
+                e.metrics && React.createElement("div", { className: "mt-6 flex flex-wrap gap-2" }, e.metrics.map(m => React.createElement("span", { key: m, className: "rounded-full bg-olive/10 px-4 py-2 text-sm font-bold text-moss" }, m))),
+                React.createElement("ul", { className: "mt-6 grid gap-3 text-ash" }, e.bullets.map(b => React.createElement("li", { key: b, className: "flex gap-3 leading-7" }, React.createElement("span", { className: "mt-3 h-1.5 w-1.5 flex-none rounded-full bg-olive" }), React.createElement("span", null, b))))
+              )))
+            ),
+            React.createElement(Section, { id: "research", eyebrow: "Research", title: t.researchTitle, dark: true },
+              React.createElement("article", { className: "grid gap-8 rounded-3xl border border-white/10 bg-white/10 p-7 backdrop-blur sm:p-9 lg:grid-cols-[0.85fr_1.15fr]" },
+                React.createElement("div", null, React.createElement("p", { className: "text-sm font-bold uppercase tracking-[0.2em] text-mist" }, t.research.subtitle), React.createElement("h3", { className: "mt-4 text-3xl font-semibold text-white" }, t.research.title)),
+                React.createElement("ul", { className: "grid gap-4 text-white/80" }, t.research.bullets.map(b => React.createElement("li", { key: b, className: "flex gap-3 leading-7" }, React.createElement("span", { className: "mt-3 h-1.5 w-1.5 flex-none rounded-full bg-paper" }), React.createElement("span", null, b))))
+              )
+            ),
+            React.createElement(Section, { id: "skills", eyebrow: "Skills", title: t.skillsTitle, white: true },
+              React.createElement("div", { className: "grid gap-4 md:grid-cols-2 lg:grid-cols-3" }, t.skills.map(s => React.createElement("article", { key: s.title, className: "card-hover rounded-3xl border border-black/10 bg-paper p-6" }, React.createElement("h3", { className: "text-xl font-semibold" }, s.title), React.createElement("div", { className: "mt-5 flex flex-wrap gap-2" }, s.items.map(i => React.createElement("span", { key: i, className: "rounded-full border border-black/10 bg-white px-3 py-2 text-sm text-ash" }, i))))))
+            ),
+            React.createElement("section", { id: "contact", className: "px-5 py-20 sm:px-8 lg:px-12 lg:py-28" },
+              React.createElement("div", { className: "mx-auto max-w-6xl rounded-[2rem] bg-ink p-8 text-paper shadow-soft sm:p-12" },
+                React.createElement("p", { className: "text-xs font-bold uppercase tracking-[0.24em] text-olive" }, "Contact"),
+                React.createElement("h2", { className: "mt-5 max-w-3xl text-4xl font-semibold leading-tight sm:text-6xl" }, t.contactTitle),
+                React.createElement("p", { className: "mt-5 max-w-2xl text-lg leading-8 text-paper/70" }, t.contactBody),
+                React.createElement("div", { className: "mt-8 grid gap-3 sm:grid-cols-3" },
+                  React.createElement("a", { className: "rounded-2xl border border-white/10 bg-white/10 px-4 py-4 text-sm font-semibold text-paper/85", href: "mailto:13019499129@163.com" }, "Email: 13019499129@163.com"),
+                  React.createElement("a", { className: "rounded-2xl border border-white/10 bg-white/10 px-4 py-4 text-sm font-semibold text-paper/85", href: "tel:+8613019499129" }, "Phone: +86 13019499129"),
+                  React.createElement("span", { className: "rounded-2xl border border-white/10 bg-white/10 px-4 py-4 text-sm font-semibold text-paper/85" }, t.linkedin)
+                )
+              )
+            )
+          ),
+          React.createElement("footer", { className: "border-t border-black/10 px-5 py-8 text-sm text-ash sm:px-8 lg:px-12" }, React.createElement("div", { className: "mx-auto flex max-w-6xl justify-between" }, React.createElement("span", null, "© 2026 Olive Zhong / 仲婧榕"), React.createElement("a", { href: "#top" }, "Back to top")))
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
+    </script>
+  </body>
+</html>
